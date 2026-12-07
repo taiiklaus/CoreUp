@@ -4,7 +4,7 @@ import { Badge } from '../../../components/ui/Badge'
 import { Button } from '../../../components/ui/Button'
 import type { Profile } from '../../../types/api'
 
-export function ProfileHeroCard({ profile }: { profile: Profile }) {
+export function ProfileHeroCard({ profile, onEdit }: { profile: Profile; onEdit?: () => void }) {
   return (
     <div className="relative overflow-hidden rounded-xl border border-border bg-gradient-to-r from-primary-50 to-white p-6 shadow-card">
       <div className="flex items-center gap-5">
@@ -33,7 +33,7 @@ export function ProfileHeroCard({ profile }: { profile: Profile }) {
       </div>
 
       <div className="mt-5">
-        <Button variant="outline" size="sm" disabled>
+        <Button variant="outline" size="sm" onClick={onEdit} disabled={!onEdit}>
           Editar perfil
         </Button>
       </div>

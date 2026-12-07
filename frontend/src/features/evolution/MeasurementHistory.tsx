@@ -7,7 +7,7 @@ import { formatMeasure, trendDirection } from './utils'
 const COLUMNS = ['Peso (kg)', 'Cintura (cm)', 'Braço (cm)', 'Coxa (cm)', 'IMC', 'Variação de peso']
 const cellClass = 'px-4 py-3 text-right tabular-nums text-text'
 
-function MeasurementRow({ measurement: m }: { measurement: BodyMeasurement }) {
+function MeasurementRow({ measurement: m, onEdit }: { measurement: BodyMeasurement; onEdit?: (m: BodyMeasurement) => void }) {
   return (
     <tr
       className={
@@ -40,11 +40,14 @@ function MeasurementRow({ measurement: m }: { measurement: BodyMeasurement }) {
           />
         )}
       </td>
+      {onEdit && <td className="px-4 py-3 text-right"><button type="button"
+        className="rounded-md border border-blue-200 px-2 py-1 text-xs text-blue-700"
+        onClick={() => onEdit(m)}>Editar / Excluir</button></td>}
     </tr>
   )
 }
 
-export function MeasurementHistory({ measurements }: { measurements: BodyMeasurement[] }) {
+export function MeasurementHistory({ measurements, onEdit }: { measurements: BodyMeasurement[]; onEdit?: (m: BodyMeasurement) => void }) {
   return (
     <Card className="overflow-hidden p-0">
       <div className="border-b border-border px-6 py-4">
@@ -60,11 +63,12 @@ export function MeasurementHistory({ measurements }: { measurements: BodyMeasure
                   {column}
                 </th>
               ))}
+              {onEdit && <th className="px-4 py-3 text-right">Ações</th>}
             </tr>
           </thead>
           <tbody>
             {measurements.map((m) => (
-              <MeasurementRow key={m.id} measurement={m} />
+              <MeasurementRow key={m.id} measurement={m} onEdit={onEdit} />
             ))}
           </tbody>
         </table>

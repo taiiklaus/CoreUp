@@ -17,6 +17,7 @@ export type User = {
   avatar_url: string | null
   gender: Gender
   is_premium: boolean
+  role?: 'student' | 'admin'
 }
 
 export type RegistrationGoal = 'gain_muscle' | 'lose_weight' | 'improve_conditioning' | 'maintain_health'
@@ -379,4 +380,54 @@ export type SearchResults = {
   exercises: Array<{ id: number; slug: string; name: string }>
   meals: Array<{ id: number; type: MealType; eaten_on: string; description: string | null; calories: number }>
   goals: Array<{ id: number; title: string }>
+}
+
+// ── Administrative catalog ──────────────────────────────────────────────────
+export type AdminMuscleGroup = {
+  id: number
+  slug: string
+  name: string
+  is_active: boolean
+  exercises_count: number
+}
+export type AdminExercise = {
+  id: number
+  slug: string
+  name: string
+  description: string | null
+  unit: ExerciseUnit
+  is_active: boolean
+  thumbnail_url: string | null
+  female_image_url: string | null
+  male_image_url: string | null
+  female_video_url: string | null
+  male_video_url: string | null
+  suggested_sets_min: number | null
+  suggested_sets_max: number | null
+  suggested_reps_min: number | null
+  suggested_reps_max: number | null
+  tips: string[]
+  muscle_groups: Array<{ id: number; slug: string; name: string; role: MuscleRole }>
+}
+export type ExercisePayload = {
+  name: string
+  description: string | null
+  unit: ExerciseUnit
+  is_active: boolean
+  tips: string[]
+  thumbnail_url: string | null
+  female_image_url: string | null
+  male_image_url: string | null
+  female_video_url: string | null
+  male_video_url: string | null
+  suggested_sets_min: number | null
+  suggested_sets_max: number | null
+  suggested_reps_min: number | null
+  suggested_reps_max: number | null
+  muscle_groups: Array<{ id: number; role: MuscleRole }>
+}
+export type MuscleGroupPayload = { name: string; is_active: boolean }
+export type Paginated<T> = {
+  data: T[]
+  meta: { current_page: number; last_page: number; total: number }
 }

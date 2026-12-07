@@ -161,7 +161,7 @@ export function NewWorkoutForm({ onClose, workout }: Props) {
           <select
             className="mt-1 w-full rounded-lg border p-2"
             value={level}
-            onChange={e => setLevel(e.target.value)}
+            onChange={e => setLevel(e.target.value as typeof level)}
           >
             <option value="beginner">Iniciante</option>
             <option value="intermediate">Intermediário</option>

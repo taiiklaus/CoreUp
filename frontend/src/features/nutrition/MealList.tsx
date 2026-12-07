@@ -7,9 +7,11 @@ import { mealTypeLabels } from './mealTypes'
 type MealListProps = {
   meals: Meal[]
   totalCalories: number
+  onEdit?: (meal: Meal) => void
+  onDelete?: (meal: Meal) => void
 }
 
-export function MealList({ meals, totalCalories }: MealListProps) {
+export function MealList({ meals, totalCalories, onEdit, onDelete }: MealListProps) {
   return (
     <Card className="col-span-12 flex flex-col gap-4 lg:col-span-5">
       <div className="flex items-center justify-between gap-2">
@@ -24,7 +26,7 @@ export function MealList({ meals, totalCalories }: MealListProps) {
       ) : (
         <ul className="flex flex-col gap-3">
           {meals.map((meal) => (
-            <MealItem key={meal.id} meal={meal} />
+            <MealItem key={meal.id} meal={meal} onEdit={onEdit} onDelete={onDelete} />
           ))}
         </ul>
       )}
@@ -32,7 +34,7 @@ export function MealList({ meals, totalCalories }: MealListProps) {
   )
 }
 
-function MealItem({ meal }: { meal: Meal }) {
+function MealItem({ meal, onEdit, onDelete }: { meal: Meal; onEdit?: (meal: Meal) => void; onDelete?: (meal: Meal) => void }) {
   const label = mealTypeLabels[meal.type]
 
   return (
@@ -52,6 +54,10 @@ function MealItem({ meal }: { meal: Meal }) {
       <span className="shrink-0 text-item font-semibold text-text-strong">
         {formatKcal(meal.calories)}
       </span>
+      {(onEdit || onDelete) && <div className="flex gap-2">
+        {onEdit && <button type="button" className="text-xs text-blue-700" onClick={() => onEdit(meal)}>Editar</button>}
+        {onDelete && <button type="button" className="text-xs text-red-600" onClick={() => onDelete(meal)}>Excluir</button>}
+      </div>}
     </li>
   )
 }

@@ -14,9 +14,10 @@ type CalendarCardProps = {
   onNext: () => void
   activityMap: Map<string, PlannedActivity[]>
   today: Date
+  onEdit?: (activity: PlannedActivity) => void
 }
 
-export function CalendarCard({ currentMonth, onPrev, onNext, activityMap, today }: CalendarCardProps) {
+export function CalendarCard({ currentMonth, onPrev, onNext, activityMap, today, onEdit }: CalendarCardProps) {
   const year = currentMonth.getFullYear()
   const month = currentMonth.getMonth()
   const days = getCalendarDays(year, month)
@@ -109,7 +110,11 @@ export function CalendarCard({ currentMonth, onPrev, onNext, activityMap, today 
                 {day.getDate()}
               </span>
               {activities.slice(0, 3).map((act) => (
-                <ActivityChip key={act.id} activity={act} />
+                <button key={act.id} type="button" disabled={!onEdit}
+                  aria-label={`Editar atividade do dia ${day.getDate()}`}
+                  onClick={() => onEdit?.(act)} className="block w-full text-left">
+                  <ActivityChip activity={act} />
+                </button>
               ))}
               {activities.length > 3 && (
                 <span className="text-[10px] text-text-muted">+{activities.length - 3}</span>
